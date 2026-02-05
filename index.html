@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Pixel Tabby</title>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FF8C42">
+<meta name="application-name" content="Pixel Tabby">
+
+<!-- iOS home screen -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pixel Tabby">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+<!-- Prevent long-press callout / text selection on iOS -->
+<meta name="format-detection" content="telephone=no">
+
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<button id="sound-toggle">&#x1F50A;</button>
+<div id="app">
+  <h1>PIXEL TABBY</h1>
+  <div id="pet-screen">
+    <canvas id="canvas"></canvas>
+    <div id="mood-text"></div>
+  </div>
+  <div id="stats">
+    <div class="stat-row">
+      <span class="stat-icon">&#x1F41F;</span>
+      <span class="stat-label">HUNGER</span>
+      <div class="stat-bar-bg"><div class="stat-bar hunger" id="bar-hunger"></div></div>
+      <span class="stat-val" id="val-hunger"></span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-icon">&#x2B50;</span>
+      <span class="stat-label">HAPPY</span>
+      <div class="stat-bar-bg"><div class="stat-bar happiness" id="bar-happy"></div></div>
+      <span class="stat-val" id="val-happy"></span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-icon">&#x26A1;</span>
+      <span class="stat-label">ENERGY</span>
+      <div class="stat-bar-bg"><div class="stat-bar energy" id="bar-energy"></div></div>
+      <span class="stat-val" id="val-energy"></span>
+    </div>
+  </div>
+  <div id="buttons">
+    <button class="action-btn" id="btn-feed">&#x1F41F;<br>FEED</button>
+    <button class="action-btn" id="btn-play">&#x1F9F6;<br>PLAY</button>
+    <button class="action-btn" id="btn-sleep">&#x1F4A4;<br>SLEEP</button>
+  </div>
+  <div id="age-display"></div>
+</div>
+<div id="notif"></div>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js');
+}
+</script>
+</body>
+</html>
